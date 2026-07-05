@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Evaluación interactiva y adaptativa de Competencia Digital Docente basada en los modelos TPACK, SAMR, ASSURE y teorías cognitivistas.">
+    <title>Diagnóstico de Competencia Digital Docente</title>
+    
+    <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    
+    <!-- Tailwind custom design replacement stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- GPU-Accelerated Animated Background Blobs -->
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Top Bar for Global Accessibility Controls -->
+    <div class="a11y-bar" role="toolbar" aria-label="Controles de accesibilidad">
+        <button id="font-decrease-btn" class="a11y-btn" title="Disminuir tamaño de letra" aria-label="Disminuir tamaño de letra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+        <button id="font-reset-btn" class="a11y-btn" title="Restablecer tamaño de letra" aria-label="Restablecer tamaño de letra">
+            <span style="font-weight: 700; font-size: 0.95rem;">A</span>
+        </button>
+        <button id="font-increase-btn" class="a11y-btn" title="Aumentar tamaño de letra" aria-label="Aumentar tamaño de letra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+        <span style="width: 1px; background-color: var(--border-color); margin: 0 4px;" aria-hidden="true"></span>
+        <button id="reader-toggle-btn" class="a11y-btn" title="Activar/Desactivar lector al apuntar o enfocar (Lectura por Paso)" aria-label="Activar o desactivar lectura automática al apuntar con cursor o enfocar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+        </button>
+        <span style="width: 1px; background-color: var(--border-color); margin: 0 4px;" aria-hidden="true"></span>
+        <button id="dashboard-toggle-btn" class="a11y-btn" title="Dashboard del Profesor" aria-label="Acceder al dashboard del profesor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+            </svg>
+        </button>
+        <span style="width: 1px; background-color: var(--border-color); margin: 0 4px;" aria-hidden="true"></span>
+        <button id="theme-toggle-btn" class="a11y-btn" title="Cambiar modo de contraste" aria-label="Cambiar modo de contraste">
+            <!-- Sun & Moon SVGs inside theme button handled dynamically in CSS or JS -->
+            <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="18.36" x2="5.64" y2="16.94"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main App Frame -->
+    <main class="app-container" id="main-container">
+        
+        <!-- Header with Title & Adaptive Progress Bar -->
+        <header class="app-header">
+            <h1 class="app-title" id="main-title">Diagnóstico de Competencia Digital</h1>
+            <p class="app-subtitle" tabindex="0">Evaluación adaptativa y situada: CDD, TPACK, SAMR, ASSURE y Teorías de aprendizaje.</p>
+            
+            <div id="progress-container" class="progress-wrapper" style="display: none;" aria-live="off">
+                <div class="progress-info">
+                    <span id="progress-label">Progreso del Diagnóstico</span>
+                    <span id="progress-text">0 / 5</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                    <div id="progress-bar" class="progress-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Injected here -->
+        <div id="app-content" class="app-content" role="region" aria-live="polite">
+            <div class="welcome-card">
+                <p>Cargando aplicación...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Credits -->
+    <footer class="app-footer-credits" role="contentinfo">
+        <p>Creador: Jorge Cuevas - Estudiante Doctorado en Educación - UdeC 2026. Solo para usos pedagógicos.</p>
+    </footer>
+
+    <!-- Main Logic Script -->
+    <script src="app.js?v=1.0.1" defer></script>
+</body>
+</html>
